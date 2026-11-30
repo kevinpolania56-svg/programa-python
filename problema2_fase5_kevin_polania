@@ -1,0 +1,66 @@
+# Fase 5 - Evaluacion Final POA
+# Problema 2: Promociones en el menu de un restaurante
+
+def calcular_precio_final(producto, categoria_objetivo, umbral, porcentaje_descuento):
+    """
+    Calcula el precio final de un producto.
+    Aplica el descuento solo si pertenece a la categoria objetivo
+    y su precio base es mayor que el umbral establecido.
+    """
+    nombre, categoria, precio_base = producto
+
+    if categoria.lower() == categoria_objetivo.lower() and precio_base > umbral:
+        descuento = precio_base * porcentaje_descuento / 100
+        return precio_base - descuento
+
+    return precio_base
+
+
+def mostrar_menu_con_promociones(matriz_menu, categoria_objetivo, umbral,
+                                  porcentaje_descuento):
+    """Muestra el precio base y el precio final de cada producto."""
+    print("\n========= MENU DEL RESTAURANTE =========")
+    print(f"{'PRODUCTO':<18}{'CATEGORIA':<14}{'PRECIO BASE':>15}{'PRECIO FINAL':>17}")
+    print("-" * 64)
+
+    for producto in matriz_menu:
+        nombre, categoria, precio_base = producto
+        precio_final = calcular_precio_final(
+            producto, categoria_objetivo, umbral, porcentaje_descuento
+        )
+
+        print(f"{nombre:<18}{categoria:<14}${precio_base:>14,.0f}${precio_final:>16,.0f}")
+
+        if precio_final < precio_base:
+            print("  -> Promocion aplicada: 15 % de descuento")
+        else:
+            print("  -> No aplica promocion")
+
+
+def main():
+    # Matriz: [nombre del producto, categoria, precio base]
+    matriz_menu = [
+        ["Hamburguesa", "Comidas", 25000],
+        ["Pizza", "Comidas", 30000],
+        ["Ensalada", "Comidas", 18000],
+        ["Gaseosa", "Bebidas", 5000],
+        ["Limonada", "Bebidas", 8000],
+        ["Lasagna", "Comidas", 28000]
+    ]
+
+    # Parametros de la promocion
+    categoria_objetivo = "Comidas"
+    umbral = 20000
+    porcentaje_descuento = 15
+
+    print("Sistema de promociones del restaurante")
+    print(f"Promocion: {porcentaje_descuento}% para la categoria "
+          f"'{categoria_objetivo}' con precio base mayor a ${umbral:,.0f}.")
+
+    mostrar_menu_con_promociones(
+        matriz_menu, categoria_objetivo, umbral, porcentaje_descuento
+    )
+
+
+if __name__ == "__main__":
+    main()
